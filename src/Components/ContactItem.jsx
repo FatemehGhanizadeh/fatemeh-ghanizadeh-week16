@@ -4,33 +4,24 @@ import { ContactContext } from "../Context/ContactProvider";
 
 function ContactItem({ contact }) {
   const {
-    state: { isSelected,selectedIds },
+    state: { isSelected, selectedIds, contacts },
     dispatch,
   } = useContext(ContactContext);
 
- const deleteHandler = async (id) => {
-  try {
-    const res = await fetch(`http://localhost:3001/contacts/${id}`, {
-      method: "DELETE",
-    });
+  const deleteHandler = (id) => {
+    const updatedContacts = contacts.filter((c) => c.id !== id);
 
-    if (res.ok) {
-      dispatch({ type: "DELETE", payload: id });
-      dispatch({ type: "SET_ALERT", payload: "Contact deleted successfully" });
-      setTimeout(() => {
-        dispatch({ type: "SET_ALERT", payload: "" });
-      }, 3000);
-    } else {
-      console.error("Failed to delete contact:", res.status);
-    }
-  } catch (error) {
-    console.error("Error deleting contact:", error);
-  }
-};
+    localStorage.setItem("contacts", JSON.stringify(updatedContacts));
+
+    dispatch({ type: "DELETE", payload: id });
+
+    dispatch({ type: "SET_ALERT", payload: "Contact deleted successfully" });
+    setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
+  };
 
   const toggleSelect = (id) => {
-  dispatch({ type: "TOGGLE_SELECTED_ID", payload: id });
-};
+    dispatch({ type: "TOGGLE_SELECTED_ID", payload: id });
+  };
 
   return (
     <div>

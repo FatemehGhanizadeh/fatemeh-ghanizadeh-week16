@@ -16,30 +16,29 @@ function ContactActions() {
     return () => clearTimeout(timeout);
   }
 }, [search,dispatch]);
+const deleteAllHandler = () => {
+ 
+  const updatedContacts = contacts.filter(
+    (contact) => !selectedIds.includes(contact.id)
+  );
 
-  const deleteAllHandler = async () => {
-  try {
-    await Promise.all(
-      selectedIds.map(async (id) => {
-        const res = await fetch(`http://localhost:3001/contacts/${id}`, {
-          method: "DELETE",
-        });
-        if (!res.ok) throw new Error(`Failed to delete contact ${id}`);
-      })
-    );
+ 
+  localStorage.setItem("contacts", JSON.stringify(updatedContacts));
 
-    dispatch({ type: "DELETE_ALL", payload: selectedIds });
-    dispatch({
-      type: "SET_ALERT",
-      payload: `${selectedIds.length} contacts deleted`,
-    });
-    setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
-    dispatch({ type: "CLEAR_SELECTION" });
+ 
+  dispatch({ type: "DELETE_ALL", payload: selectedIds });
 
-  } catch (error) {
-    console.error("Error deleting contacts:", error);
-  }
+ 
+  dispatch({
+    type: "SET_ALERT",
+    payload: `${selectedIds.length} contacts deleted`,
+  });
+  setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
+
+  
+  dispatch({ type: "CLEAR_SELECTION" });
 };
+
 
   return (
     <div className={styles.container}>

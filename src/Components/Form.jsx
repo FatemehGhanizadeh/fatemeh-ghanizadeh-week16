@@ -28,60 +28,41 @@ function Form() {
   const closeFormHandler = () => {
     formDispatch({ type: "RESET_FORM" });
     dispatch({ type: "TOGGLE_FORM", payload: false });
-    dispatch({type:"SET_EDIT",payload:null})
+    dispatch({ type: "SET_EDIT", payload: null });
   };
 
-const addHandler = async () => {
-  const newContact = { ...contact, id: uuidv4() };
+  const addHandler = () => {
+    const newContact = { ...contact, id: uuidv4() };
 
-  try {
-    const res = await fetch("http://localhost:3001/contacts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(newContact)
+    const updatedContacts = [...contacts, newContact];
+
+    localStorage.setItem("contacts", JSON.stringify(updatedContacts));
+
+    dispatch({ type: "ADD", payload: newContact });
+
+    dispatch({ type: "SET_ALERT", payload: "Contact added successfully" });
+    setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
+
+    closeFormHandler();
+  };
+
+  const editHandler = () => {
+    const updatedContacts = contacts.map((c) =>
+      c.id === editId ? contact : c
+    );
+
+    localStorage.setItem("contacts", JSON.stringify(updatedContacts));
+
+    dispatch({
+      type: "UPDATE",
+      payload: { id: editId, updatedContact: contact },
     });
 
-    if (res.ok) {
-      dispatch({ type: "ADD", payload: newContact });
-      dispatch({ type: "SET_ALERT", payload: "Contact added successfully" });
-      setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
-      closeFormHandler();
-    } else {
-      console.error("Failed to add contact. Status:", res.status);
-    }
+    dispatch({ type: "SET_ALERT", payload: "Contact updated successfully" });
+    setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
 
-  } catch (error) {
-    console.error("Failed to add contact:", error);
-  }
-};
-
-const editHandler = async () => {
-  try {
-    const res = await fetch(`http://localhost:3001/contacts/${editId}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(contact)
-    });
-
-    if (res.ok) {
-      dispatch({
-        type: "UPDATE",
-        payload: { id: editId, updatedContact: contact },
-      });
-      dispatch({ type: "SET_ALERT", payload: "Contact updated successfully" });
-      setTimeout(() => dispatch({ type: "SET_ALERT", payload: "" }), 3000);
-      closeFormHandler();
-    } else {
-      console.error("Failed to update contact. Status:", res.status);
-    }
-  } catch (error) {
-    console.error("Error updating contact:", error);
-  }
-};
+    closeFormHandler();
+  };
 
   return (
     <div
@@ -119,7 +100,9 @@ const editHandler = async () => {
               },
             })
           }
-        >{isEdit?"Update Contact":"Add Contact"}</button>
+        >
+          {isEdit ? "Update Contact" : "Add Contact"}
+        </button>
       </div>
     </div>
   );
