@@ -9,28 +9,37 @@ import ContactsList from "./ContactsList";
 import { useEffect } from "react";
 
 function Contacts() {
-  const context = useContext(ContactContext);
-  console.log(context);
-  const {
-    state: {
-      alert,
-      modal: { isOpen },
-    },
-    dispatch,
-  } = context;
-  
-  useEffect(() => {
-    const storedContacts = JSON.parse(localStorage.getItem("contacts")) || [];
-    dispatch({ type: "INIT_CONTACTS", payload: storedContacts });
-  }, [dispatch]);
+  const context=useContext(ContactContext);
+  console.log(context)
+  const{state:{alert,modal:{isOpen}},dispatch}=context
+ useEffect(()=>{
+     const fetchContacts=async()=>
+     {
+       try
+       {
+         const res=await fetch("http://localhost:3001/contacts");
+         const data= await res.json();
+         dispatch({type:"INIT_CONTACTS",payload:data})
+       }
+       catch(error)
+       {
+          console.error("Failed to fetch contacts:", error);
+       }
+     }
+ 
+     fetchContacts();
+   },[dispatch])
+
+ 
+
 
   return (
     <div className={styles.container}>
       <ContactActions />
       <Form />
-      <ContactsList />
-      {isOpen && <Modal />}
-      {alert && <Alert />}
+      <ContactsList/>
+      {isOpen&&<Modal/>}
+     { alert && <Alert />}
     </div>
   );
 }
