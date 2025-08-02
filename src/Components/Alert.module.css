@@ -1,0 +1,22 @@
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #4caf50;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.toast .progress {
+  height: 4px;
+  background: rgba(204, 214, 9, 0.7);
+  animation: fill 3s linear forwards;
+}
+
+@keyframes fill {
+  from { width: 100%; }
+  to { width: 0%; }
+}

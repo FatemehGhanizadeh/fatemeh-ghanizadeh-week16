@@ -1,0 +1,68 @@
+.container
+{
+     border:2px solid #f5f5f5 ;
+     padding: 20px;
+     border-radius: 15px;
+     width: 100%;
+     display: flex;
+     justify-content:left;
+}
+
+.container input
+{
+    width: 70%;
+    border: none;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.container input::placeholder
+{
+    color:#a9a8a8d2
+}
+
+.container input:focus
+{
+    border: none;
+    outline: none;
+}
+
+.createButton
+{
+    background-color: #304ffe;
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 15px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s all ease-in-out;
+    width: 8%;
+    margin-left: 65px;
+}
+
+.createButton:hover
+{
+     box-shadow: #0c2ad487 0 2px 8px 0;
+}
+
+.deleteAllButton
+{
+    background-color: #f43659;
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 15px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s all ease-in-out;
+    width: 12%;
+    margin-left: 55px;
+}
+
+.deleteAllButton:hover
+{
+    box-shadow: #f4516f 0 2px 8px 0;
+}
